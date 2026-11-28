@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Parent Dashboard - The Logging Camp{% endblock %}
+
+{% block content %}
+<h1>Parent Portal - {{ parent.name }}</h1>
+<p class="subtitle">Student: <strong>{{ parent.student_name }}</strong></p>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <h2>📅 Upcoming Events</h2>
+        {% if events %}
+            <ul class="event-list">
+                {% for event in events %}
+                    <li>
+                        <strong>{{ event.title }}</strong><br>
+                        📅 {{ event.date }} {% if event.time %}@ {{ event.time }}{% endif %}<br>
+                        📍 {{ event.location or 'TBA' }}
+                    </li>
+                {% endfor %}
+            </ul>
+            <a href="{{ url_for('parent_events') }}" class="btn btn-small">View All Events</a>
+        {% else %}
+            <p>No upcoming events at this time.</p>
+        {% endif %}
+    </div>
+    
+    <div class="dashboard-card">
+        <h2>🤝 Volunteer Opportunities</h2>
+        <p>Help support your student's team!</p>
+        <a href="{{ url_for('parent_volunteer') }}" class="btn btn-small">Sign Up to Volunteer</a>
+    </div>
+    
+    <div class="dashboard-card">
+        <h2>💰 Fundraising</h2>
+        {% if fundraisers %}
+            <p>Active campaigns: {{ fundraisers|length }}</p>
+            <a href="{{ url_for('parent_fundraising') }}" class="btn btn-small">View Campaigns</a>
+        {% else %}
+            <p>No active fundraising campaigns at this time.</p>
+        {% endif %}
+    </div>
+    
+    <div class="dashboard-card">
+        <h2>📋 Student Information</h2>
+        <p>View your student's team details and progress.</p>
+        <a href="{{ url_for('parent_student_info') }}" class="btn btn-small">Student Profile</a>
+    </div>
+</div>
+
+<style>
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.dashboard-card h2 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.event-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.event-list li {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: #f5f5f5;
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+</style>
+{% endblock %}

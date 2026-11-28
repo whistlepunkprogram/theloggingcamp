@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Home - The Logging Camp{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to The Logging Camp</h1>
+    <p>FIRST Robotics Competition Team</p>
+    <div class="hero-buttons">
+        {% if not session.get('user_id') and not session.get('parent_id') %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Join Us</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        {% elif session.get('parent_id') %}
+            <a href="{{ url_for('parent_dashboard') }}" class="btn btn-primary">Parent Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Dashboard</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="content-section">
+    <h2>About Our Team</h2>
+    <p>The Logging Camp is a dedicated FIRST Robotics Competition team focused on innovation, teamwork, and technical excellence. We bring together students passionate about engineering, programming, and robotics.</p>
+</div>
+
+<div class="content-section">
+    <h2>Getting Involved</h2>
+    <div class="involvement-grid">
+        <div class="card">
+            <h3>🤖 For Students</h3>
+            <p>Join our team and be part of an amazing robotics experience. Build robots, learn engineering, and compete with the best!</p>
+            <a href="{{ url_for('register') }}" class="btn btn-small">Create Student Account</a>
+        </div>
+        <div class="card">
+            <h3>👨‍👩‍👧 For Parents</h3>
+            <p>Stay connected with your student's team journey. Access events, volunteer opportunities, and fundraising campaigns.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-small">Create Parent Account</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: white;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid white;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: white;
+}
+
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.involvement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+</style>
+{% endblock %}

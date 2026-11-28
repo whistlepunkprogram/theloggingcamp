@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Fundraising - Parent Portal{% endblock %}
+
+{% block content %}
+<h1>Fundraising Campaigns</h1>
+<p class="subtitle">Support the team by participating in fundraising initiatives</p>
+
+<div class="fundraising-container">
+    <div class="campaigns-section">
+        <h2>Active Campaigns</h2>
+        {% if fundraisers %}
+            <div class="campaigns-grid">
+                {% for fundraiser in fundraisers %}
+                    <div class="campaign-card">
+                        <h3>{{ fundraiser.title }}</h3>
+                        {% if fundraiser.description %}
+                            <p>{{ fundraiser.description }}</p>
+                        {% endif %}
+                        <div class="progress-section">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: {% if fundraiser.goal_amount %}{{ (fundraiser.current_amount / fundraiser.goal_amount * 100) }}{% else %}0{% endif %}%"></div>
+                            </div>
+                            <p class="progress-text">
+                                ${{ fundraiser.current_amount or 0 | round(2) }} / ${{ fundraiser.goal_amount or 0 | round(2) }}
+                            </p>
+                        </div>
+                        <div class="campaign-dates">
+                            <p><strong>Ends:</strong> {{ fundraiser.end_date }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No active fundraising campaigns at this time.</p>
+        {% endif %}
+    </div>
+    
+    <div class="contributions-section">
+        <h2>Your Contributions</h2>
+        {% if contributions %}
+            <div class="contributions-list">
+                {% for contribution in contributions %}
+                    <div class="contribution-item">
+                        <span class="amount">${{ contribution.amount | round(2) }}</span>
+                        <div class="details">
+                            <p><strong>Date:</strong> {{ contribution.date }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+                {% set total = contributions | map(attribute='amount') | sum %}
+                <div class="total-box">
+                    <strong>Total Contributed: ${{ total | round(2) }}</strong>
+                </div>
+            </div>
+        {% else %}
+            <p>No contributions recorded yet.</p>
+            <p>Help support the team by contributing to active campaigns above!</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.fundraising-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .fundraising-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.campaigns-section, .contributions-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.campaigns-section h2, .contributions-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.campaigns-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.campaign-card {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 4px;
+    border-top: 3px solid var(--primary-color);
+}
+
+.campaign-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.campaign-card p {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.progress-section {
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.campaign-dates {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.contributions-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.contribution-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background: #f9f9f9;
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.amount {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 80px;
+}
+
+.details {
+    flex: 1;
+}
+
+.details p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.total-box {
+    padding: 1rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 4px;
+    text-align: center;
+    margin-top: 1rem;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}Register - The Logging Camp{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Join The Logging Camp</h1>
+        <p class="subtitle">Create your account</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                        <button type="button" class="close">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="form-group">
+            <label for="account_type_select">Account Type</label>
+            <select id="account_type_select" class="form-control">
+                <option value="student">Student</option>
+                <option value="parent">Parent</option>
+            </select>
+        </div>
+        
+        <form method="POST" class="auth-form" id="register-form">
+            <input type="hidden" name="account_type" id="account_type" value="student">
+            
+            <!-- Student Registration -->
+            <div id="student-fields" class="form-section active">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Choose a username"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="student_email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="student_email" 
+                        name="email" 
+                        placeholder="your@email.com"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="student_password">Password</label>
+                    <input 
+                        type="password" 
+                        id="student_password" 
+                        name="password" 
+                        placeholder="••••••••"
+                        class="form-control"
+                    >
+                </div>
+            </div>
+            
+            <!-- Parent Registration -->
+            <div id="parent-fields" class="form-section">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="John Doe"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="parent_email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="parent_email" 
+                        name="email" 
+                        placeholder="your@email.com"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="555-123-4567"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="student_name">Student Name</label>
+                    <input 
+                        type="text" 
+                        id="student_name" 
+                        name="student_name" 
+                        placeholder="Your student's name"
+                        class="form-control"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="parent_password">Password</label>
+                    <input 
+                        type="password" 
+                        id="parent_password" 
+                        name="password" 
+                        placeholder="••••••••"
+                        class="form-control"
+                    >
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account?</p>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary btn-block">Log In</a>
+        </div>
+        
+        <div class="auth-links">
+            <a href="{{ url_for('home') }}">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    padding: 2rem;
+}
+
+.auth-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-box h1 {
+    color: var(--primary-color, #1a472a);
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.account-type-tabs {
+    display: none;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color, #1a472a);
+    box-shadow: 0 0 0 3px rgba(26, 71, 42, 0.1);
+}
+
+.btn {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary-color, #1a472a);
+    color: white;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    margin-top: 1rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.auth-footer {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+}
+
+.auth-footer p {
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #666;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.auth-links a {
+    color: var(--primary-color, #1a472a);
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: inherit;
+    padding: 0;
+}
+
+.close:hover {
+    opacity: 0.7;
+}
+</style>
+
+<script>
+document.getElementById('account_type_select').addEventListener('change', (e) => {
+    const type = e.target.value;
+    
+    // Update form sections
+    document.querySelectorAll('.form-section').forEach(section => {
+        section.classList.remove('active');
+    });
+    document.getElementById(`${type}-fields`).classList.add('active');
+    
+    // Update hidden input
+    document.getElementById('account_type').value = type;
+});
+
+// Close alerts when X is clicked
+document.querySelectorAll('.close').forEach(btn => {
+    btn.addEventListener('click', () => {
+        btn.closest('.alert').style.display = 'none';
+    });
+});
+</script>
+{% endblock %}

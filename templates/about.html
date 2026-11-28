@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}About - The Logging Camp{% endblock %}
+
+{% block content %}
+<h1>About The Logging Camp</h1>
+
+<div class="content-section">
+    <h2>Our Mission</h2>
+    <p>The Logging Camp is dedicated to inspiring and developing the next generation of engineers and innovators through participation in FIRST Robotics Competition. We believe in teamwork, innovation, and technical excellence.</p>
+</div>
+
+<div class="content-section">
+    <h2>Our Values</h2>
+    <ul class="values-list">
+        <li><strong>Innovation:</strong> We encourage creative problem-solving and cutting-edge design.</li>
+        <li><strong>Teamwork:</strong> We believe success comes from collaboration and mutual support.</li>
+        <li><strong>Excellence:</strong> We strive for the highest quality in everything we do.</li>
+        <li><strong>Community:</strong> We engage with and support our local community.</li>
+    </ul>
+</div>
+
+<style>
+.values-list {
+    list-style: none;
+    padding: 0;
+}
+
+.values-list li {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #f5f5f5;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+}
+</style>
+{% endblock %}

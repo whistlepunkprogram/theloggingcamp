@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Events - Parent Portal{% endblock %}
+
+{% block content %}
+<h1>Team Events Calendar</h1>
+<p class="subtitle">{{ parent.name }} - Viewing {{ parent.student_name }}'s team events</p>
+
+<div class="content-section">
+    {% if events %}
+        <div class="events-list">
+            {% for event in events %}
+                <div class="event-card">
+                    <div class="event-header">
+                        <h3>{{ event.title }}</h3>
+                        <span class="event-type">{{ event.event_type }}</span>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>📅 Date:</strong> {{ event.date }}</p>
+                        {% if event.time %}<p><strong>⏰ Time:</strong> {{ event.time }}</p>{% endif %}
+                        {% if event.location %}<p><strong>📍 Location:</strong> {{ event.location }}</p>{% endif %}
+                        {% if event.description %}<p><strong>Description:</strong> {{ event.description }}</p>{% endif %}
+                        {% if event.volunteer_needed %}
+                            <p class="volunteer-needed">🤝 Volunteers needed!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No events scheduled yet. Check back soon!</p>
+    {% endif %}
+</div>
+
+<style>
+.subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.events-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: white;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #f9f9f9;
+    border-bottom: 1px solid #eee;
+}
+
+.event-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.event-type {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.event-details {
+    padding: 1rem;
+}
+
+.event-details p {
+    margin-bottom: 0.5rem;
+}
+
+.volunteer-needed {
+    color: #d9534f;
+    font-weight: 500;
+    padding: 0.5rem;
+    background: #fff3cd;
+    border-radius: 4px;
+}
+</style>
+{% endblock %}

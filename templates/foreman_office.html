@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel - The Logging Camp{% endblock %}
+
+{% block content %}
+<h1>🏕️ Foreman's Office (Admin Panel)</h1>
+
+<div class="admin-container">
+    <div class="admin-section">
+        <h2>🎨 Site Customization</h2>
+        
+        <div class="admin-card">
+            <h3>Update Logo</h3>
+            <form id="logo-form" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="logo">Upload Logo</label>
+                    <input type="file" id="logo" name="logo" accept="image/*" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Upload Logo</button>
+            </form>
+            <div id="logo-status"></div>
+        </div>
+        
+        <div class="admin-card">
+            <h3>Theme Settings</h3>
+            <div class="form-group">
+                <label for="theme">Theme</label>
+                <select id="theme" class="form-control">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="primary-color">Primary Color</label>
+                <input type="color" id="primary-color" value="#1a472a" class="form-control">
+            </div>
+            
+            <button onclick="updateTheme()" class="btn btn-primary">Save Theme</button>
+            <div id="theme-status"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+.admin-container {
+    display: grid;
+    gap: 2rem;
+}
+
+.admin-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.admin-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.admin-card {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.admin-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+#primary-color {
+    height: 50px;
+    cursor: pointer;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+#logo-status, #theme-status {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    border-radius: 4px;
+    display: none;
+}
+
+#logo-status.success, #theme-status.success {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+#logo-status.error, #theme-status.error {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+</style>
+
+<script>
+document.getElementById('logo-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData();
+    const fileInput = document.getElementById('logo');
+    formData.append('logo', fileInput.files[0]);
+    
+    const statusDiv = document.getElementById('logo-status');
+    
+    try {
+        const response = await fetch('{{ url_for("update_logo") }}', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            statusDiv.className = 'success';
+            statusDiv.textContent = '✓ Logo updated successfully!';
+            fileInput.value = '';
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        } else {
+            statusDiv.className = 'error';
+            statusDiv.textContent = '✗ Error: ' + (data.error || 'Unknown error');
+        }
+    } catch (error) {
+        statusDiv.className = 'error';
+        statusDiv.textContent = '✗ Error uploading logo: ' + error.message;
+    }
+});
+
+function updateTheme() {
+    const theme = document.getElementById('theme').value;
+    const primaryColor = document.getElementById('primary-color').value;
+    const statusDiv = document.getElementById('theme-status');
+    
+    fetch('{{ url_for("update_theme") }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            theme: theme,
+            primary_color: primaryColor
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            statusDiv.className = 'success';
+            statusDiv.textContent = '✓ Theme updated successfully!';
+            document.documentElement.style.setProperty('--primary-color', primaryColor);
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+        } else {
+            statusDiv.className = 'error';
+            statusDiv.textContent = '✗ Error updating theme';
+        }
+    })
+    .catch(error => {
+        statusDiv.className = 'error';
+        statusDiv.textContent = '✗ Error: ' + error.message;
+    });
+}
+</script>
+{% endblock %}
