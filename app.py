@@ -67,10 +67,7 @@ init_db()
 # Routes
 @app.route('/')
 def home():
-    conn = get_db_connection()
-    settings = conn.execute('SELECT * FROM settings LIMIT 1').fetchone()
-    conn.close()
-    return render_template('home.html', settings=settings)
+    return redirect('https://whistlepunkprogram.github.io/theloggingcamp/')
 
 @app.route('/services')
 def services():
