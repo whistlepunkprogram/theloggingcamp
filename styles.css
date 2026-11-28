@@ -1,0 +1,313 @@
+/* ===========================
+   THE LOGGING CAMP - STYLES
+   RoboJacks FRC Team 4674
+   =========================== */
+
+:root {
+    --brand-blue: #2B438A;
+    --brand-blue-dark: #16244a;
+    --brand-blue-mid: #1E316A;
+    --brand-cedar: #8B4A22;
+    --brand-cedar-dark: #6b3616;
+    --brand-steel: #C8CCD1;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0b1224;
+    color: #f1f5f9;
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(43, 67, 138, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(139, 74, 34, 0.22), transparent 45%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px,
+            transparent 18px
+        );
+}
+
+.font-cabin {
+    font-family: 'Arvo', Georgia, serif;
+}
+
+.font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Circuit Royal Blue Card with Timber Cedar Brown Outline & 4-Corner Brushed Silver Rivets */
+.cabin-card {
+    position: relative;
+    background: linear-gradient(155deg, rgba(30, 49, 106, 0.94) 0%, rgba(18, 31, 68, 0.96) 100%);
+    border: 2.5px solid var(--brand-cedar);
+    box-shadow:
+        0 10px 25px -5px rgba(4, 8, 20, 0.75),
+        inset 0 1px 0 rgba(200, 204, 209, 0.16);
+}
+
+.cabin-rivets::before,
+.cabin-rivets::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8 65%, #334155 100%);
+    border: 1px solid #1e293b;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.cabin-rivets::before {
+    top: 7px;
+    left: 7px;
+}
+
+.cabin-rivets::after {
+    top: 7px;
+    right: 7px;
+}
+
+.rivet-bottom {
+    position: relative;
+}
+
+.rivet-bottom::before,
+.rivet-bottom::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #ffffff, #94a3b8 65%, #334155 100%);
+    border: 1px solid #1e293b;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.rivet-bottom::before {
+    bottom: 7px;
+    left: 7px;
+}
+
+.rivet-bottom::after {
+    bottom: 7px;
+    right: 7px;
+}
+
+.circuit-hero-bg {
+    background-color: #16244a;
+    background-image:
+        linear-gradient(135deg, rgba(43, 67, 138, 0.92) 0%, rgba(16, 28, 62, 0.96) 100%),
+        radial-gradient(rgba(200, 204, 209, 0.14) 1px, transparent 1px);
+    background-size: cover, 22px 22px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b1224;
+}
+::-webkit-scrollbar-thumb {
+    background: #334e99;
+    border-radius: 4px;
+    border: 1px solid #8B4A22;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4364bf;
+}
+
+#scout-qr-code-target img,
+#scout-qr-code-target canvas {
+    margin: 0 auto;
+    display: block;
+    border-radius: 6px;
+}
+
+/* Theme toggle animations */
+body.light-mode {
+    background-color: #f8fafc;
+    color: #1e293b;
+    background-image: none;
+}
+
+body.light-mode .cabin-card {
+    background: linear-gradient(155deg, rgba(226, 232, 240, 0.98) 0%, rgba(240, 244, 248, 0.96) 100%);
+    color: #1e293b;
+}
+
+body.light-mode .text-slate-600 {
+    color: #475569;
+}
+
+/* User avatar styles */
+.avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-blue), var(--brand-cedar));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-gold {
+    background-color: rgba(217, 119, 6, 0.1);
+    color: #f59e0b;
+    border: 1px solid #f59e0b;
+}
+
+.badge-blue {
+    background-color: rgba(43, 67, 138, 0.2);
+    color: #93c5fd;
+    border: 1px solid #60a5fa;
+}
+
+.badge-green {
+    background-color: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border: 1px solid #34d399;
+}
+
+/* Notification styles */
+.notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 9999px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Reaction buttons */
+.reaction-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background-color: rgba(43, 67, 138, 0.1);
+    border: 1px solid rgba(139, 74, 34, 0.3);
+    color: #93c5fd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+}
+
+.reaction-button:hover {
+    background-color: rgba(43, 67, 138, 0.2);
+    border-color: rgba(139, 74, 34, 0.5);
+}
+
+.reaction-button.active {
+    background-color: rgba(217, 119, 6, 0.2);
+    border-color: #f59e0b;
+    color: #fbbf24;
+}
+
+/* Loading spinner */
+.spinner {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid rgba(43, 67, 138, 0.2);
+    border-top-color: #2B438A;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Fade animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Search styles */
+.search-results {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(139, 74, 34, 0.2);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-result-item:hover {
+    background-color: rgba(43, 67, 138, 0.1);
+}
+
+/* Card hover effect */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px -5px rgba(4, 8, 20, 0.9);
+}
+
+/* Responsive grid */
+@media (max-width: 768px) {
+    .cabin-card {
+        border-width: 1.5px;
+    }
+
+    .avatar {
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .cabin-card {
+        page-break-inside: avoid;
+    }
+}

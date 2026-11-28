@@ -1,0 +1,4 @@
+# GitHub Pages Configuration
+branch: main
+path: /team-camp-forum
+publish_dir: team-camp-forum
