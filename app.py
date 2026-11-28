@@ -6,9 +6,13 @@ import os
 import json
 from datetime import datetime, timedelta
 from functools import wraps
+from database import init_db
 
 app = Flask(__name__)
 app.secret_key = 'your-secret-key-change-this'
+
+# Initialize database on app startup
+init_db()
 UPLOAD_FOLDER = 'static/uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
@@ -370,9 +374,5 @@ def get_parent_attendance():
 
 if __name__ == '__main__':
     import os
-    # Initialize database on startup
-    from database import init_db
-    init_db()
-    
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=False)
