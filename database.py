@@ -6,10 +6,14 @@ from datetime import datetime
 DATABASE = 'logging_camp.db'
 
 def init_db():
-    if not os.path.exists(DATABASE):
-        conn = sqlite3.connect(DATABASE)
-        cursor = conn.cursor()
-        
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+    
+    # Check if database is empty (new installation)
+    cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='users'")
+    table_exists = cursor.fetchone()
+    
+    if not table_exists:
         # Users table (team members/admin)
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS users (
@@ -28,7 +32,9 @@ def init_db():
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 logo_path TEXT DEFAULT 'logo.png',
                 theme TEXT DEFAULT 'light',
-                primary_color TEXT DEFAULT '#1a472a'
+                primary_color TEXT DEFAULT '#1a472a',
+                customLogo TEXT DEFAULT '',
+                currentTheme TEXT DEFAULT 'dark'
             )
         ''')
         
@@ -261,8 +267,20 @@ def init_db():
             
             conn.commit()
             print("Parent portal tables added to existing database!")
-        
-        conn.close()
+    
+    # Migration: Add missing columns to settings table
+    try:
+        cursor.execute("ALTER TABLE settings ADD COLUMN customLogo TEXT DEFAULT ''")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
+    
+    try:
+        cursor.execute("ALTER TABLE settings ADD COLUMN currentTheme TEXT DEFAULT 'dark'")
+    except sqlite3.OperationalError:
+        pass  # Column already exists
+    
+    conn.commit()
+    conn.close()
 
 if __name__ == '__main__':
     init_db()

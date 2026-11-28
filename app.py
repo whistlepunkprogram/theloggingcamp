@@ -67,7 +67,16 @@ init_db()
 # Routes
 @app.route('/')
 def home():
-    return redirect('https://whistlepunkprogram.github.io/theloggingcamp/')
+    conn = get_db_connection()
+    settings = conn.execute('SELECT * FROM settings LIMIT 1').fetchone()
+    conn.close()
+    settings_dict = dict(settings) if settings else {
+        'logo_path': '/static/uploads/logo.png',
+        'theme': 'light',
+        'primary_color': '#1a472a',
+        'customLogo': ''
+    }
+    return render_template('index.html', settings=settings_dict)
 
 @app.route('/services')
 def services():
@@ -368,6 +377,48 @@ def get_parent_attendance():
     ).fetchall()
     conn.close()
     return jsonify([dict(row) for row in attendance])
+
+@app.route('/api/settings', methods=['GET'])
+def get_settings():
+    conn = get_db_connection()
+    settings = conn.execute('SELECT * FROM settings LIMIT 1').fetchone()
+    conn.close()
+    if settings:
+        return jsonify(dict(settings))
+    return jsonify({
+        'customLogo': '',
+        'currentTheme': 'dark',
+        'primary_color': '#1a472a'
+    })
+
+@app.route('/api/settings', methods=['POST'])
+def update_settings():
+    if 'user_id' not in session:
+        return jsonify({'error': 'Not authenticated'}), 401
+    
+    conn = get_db_connection()
+    user = conn.execute('SELECT * FROM users WHERE id = ?', (session['user_id'],)).fetchone()
+    
+    if not user or not user['is_admin']:
+        conn.close()
+        return jsonify({'error': 'Not admin'}), 403
+    
+    data = request.get_json()
+    
+    # Update settings
+    conn.execute('''
+        UPDATE settings SET 
+        customLogo = ?,
+        currentTheme = ?
+        WHERE id = 1
+    ''', (
+        data.get('customLogo', ''),
+        data.get('currentTheme', 'dark')
+    ))
+    conn.commit()
+    conn.close()
+    
+    return jsonify({'success': True})
 
 if __name__ == '__main__':
     import os

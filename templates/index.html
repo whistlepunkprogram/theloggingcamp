@@ -146,6 +146,14 @@
             border-radius: 6px;
         }
     </style>
+    <script>
+        // Inject Flask server settings
+        window.flaskSettings = {
+            customLogo: '{{ settings.get("customLogo", "") }}',
+            currentTheme: '{{ settings.get("currentTheme", "dark") }}',
+            primaryColor: '{{ settings.get("primary_color", "#1a472a") }}'
+        };
+    </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#2B438A] selection:text-white">
 
@@ -1658,7 +1666,12 @@
             searchQuery: '',
             activeThreadId: null,
             nexusSimStep: 0,
-            settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+            settings: {
+                ...DEFAULT_SETTINGS,
+                customLogo: window.flaskSettings?.customLogo || '',
+                currentTheme: window.flaskSettings?.currentTheme || 'dark',
+                primaryColor: window.flaskSettings?.primaryColor || '#1a472a'
+            },
             posts: [],
             roster: [],
             scoutingRecords: [],
